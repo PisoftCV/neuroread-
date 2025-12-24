@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神经阅读训练应用 - NeuroRead</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script type="importmap">
+    {
+        "imports": {
+            "react/": "https://esm.sh/react@^19.2.3/",
+            "react": "https://esm.sh/react@^19.2.3",
+            "recharts": "https://esm.sh/recharts@^3.6.0",
+            "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+            "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+        }
+    }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-serif {
+            font-family: 'Merriweather', serif;
+        }
+        .bg-dot-pattern {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 bg-dot-pattern min-h-screen">
+    <div id="root"></div>
+    
+    <script type="module">
+        import React from 'react';
+        import ReactDOM from 'react-dom/client';
+        
+        // 简单的应用组件
+        const NeuroReadApp = () => {
+            const [currentView, setCurrentView] = React.useState('home');
+            
+            const HomeView = () => (
+                <div className="max-w-4xl mx-auto p-6">
+                    <div className="text-center mb-8">
+                        <h1 className="text-4xl font-bold text-gray-900 mb-4">
+                            🧠 NeuroRead
+                        </h1>
+                        <p className="text-xl text-gray-600">神经阅读训练应用</p>
+                    </div>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                        <div className="bg-white rounded-lg shadow-lg p-6">
+                            <h2 className="text-2xl font-semibold mb-4">RSVP 阅读器</h2>
+                            <p className="text-gray-600 mb-4">快速序列视觉呈现阅读训练</p>
+                            <button className="bg-blue-500 text-white px-4 py-2 rounded" 
+                                    onClick={() => setCurrentView('rsvp')}>
+                                开始训练
+                            </button>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg shadow-lg p-6">
+                            <h2 className="text-2xl font-semibold mb-4">视觉节拍器</h2>
+                            <p className="text-gray-600 mb-4">引导阅读节奏和速度</p>
+                            <button className="bg-green-500 text-white px-4 py-2 rounded"
+                                    onClick={() => setCurrentView('pacer')}>
+                                开始训练
+                            </button>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg shadow-lg p-6">
+                            <h2 className="text-2xl font-semibold mb-4">舒尔特表</h2>
+                            <p className="text-gray-600 mb-4">注意力集中训练</p>
+                            <button className="bg-purple-500 text-white px-4 py-2 rounded"
+                                    onClick={() => setCurrentView('schulte')}>
+                                开始训练
+                            </button>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg shadow-lg p-6">
+                            <h2 className="text-2xl font-semibold mb-4">分块阅读</h2>
+                            <p className="text-gray-600 mb-4">提高阅读效率训练</p>
+                            <button className="bg-orange-500 text-white px-4 py-2 rounded"
+                                    onClick={() => setCurrentView('chunking')}>
+                                开始训练
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+            
+            const TrainingView = ({ title, description, onBack }) => (
+                <div className="max-w-2xl mx-auto p-6">
+                    <button 
+                        onClick={onBack}
+                        className="mb-4 text-blue-500 hover:text-blue-700"
+                    >
+                        ← 返回首页
+                    </button>
+                    <h1 className="text-3xl font-bold mb-4">{title}</h1>
+                    <p className="text-gray-600 mb-6">{description}</p>
+                    <div className="bg-white rounded-lg shadow-lg p-6">
+                        <p className="text-center text-lg">功能正在开发中...</p>
+                    </div>
+                </div>
+            );
+            
+            if (currentView === 'home') {
+                return <HomeView />;
+            }
+            
+            if (currentView === 'rsvp') {
+                return <TrainingView 
+                    title="RSVP 阅读器"
+                    description="快速序列视觉呈现阅读训练"
+                    onBack={() => setCurrentView('home')}
+                />;
+            }
+            
+            if (currentView === 'pacer') {
+                return <TrainingView 
+                    title="视觉节拍器"
+                    description="引导阅读节奏和速度"
+                    onBack={() => setCurrentView('home')}
+                />;
+            }
+            
+            if (currentView === 'schulte') {
+                return <TrainingView 
+                    title="舒尔特表"
+                    description="注意力集中训练"
+                    onBack={() => setCurrentView('home')}
+                />;
+            }
+            
+            if (currentView === 'chunking') {
+                return <TrainingView 
+                    title="分块阅读"
+                    description="提高阅读效率训练"
+                    onBack={() => setCurrentView('home')}
+                />;
+            }
+        };
+        
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(React.createElement(NeuroReadApp));
+    </script>
+</body>
+</html>
